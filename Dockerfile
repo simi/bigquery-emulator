@@ -13,6 +13,8 @@ RUN make emulator/build
 
 FROM debian:bullseye AS emulator
 
+RUN apt-get update && apt-get install -y curl
+
 COPY --from=0 /work/bigquery-emulator /bin/bigquery-emulator
 
 WORKDIR /work
