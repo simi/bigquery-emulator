@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+        _ "net/http/pprof"
 
 	"github.com/goccy/bigquery-emulator/server"
 	"github.com/goccy/bigquery-emulator/types"
@@ -41,6 +42,9 @@ var (
 )
 
 func main() {
+        go func() {
+            http.ListenAndServe("localhost:8080", nil)
+        }()
 	os.Exit(int(run()))
 }
 
